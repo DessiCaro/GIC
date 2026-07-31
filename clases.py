@@ -25,7 +25,7 @@ class ClienteCorporativo:
     def __init__(self,nombre,rut,email,telefono,direccion,corporativo):
         super().__init__(nombre,rut,email,telefono,direccion)
         self.corporativo = corporativo
-
+aaa
 
 
 
