@@ -26,7 +26,7 @@ class ClienteCorporativo:
         super().__init__(nombre,rut,email,telefono,direccion)
         self.corporativo = corporativo
 
-
+saas
 
 
 
