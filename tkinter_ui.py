@@ -1,16 +1,17 @@
 import tkinter as tk 
 from tkinter import messagebox
+from funciones_log import *
 
 #from clases_clientes import *
 #Se le da el alias tk. 
 
 class Cliente:
     def __init__(self, rut, nombre, correo, telefono, direccion):
-        self.__rut = rut
-        self.__nombre = nombre
-        self.__correo = correo
-        self.__telefono = telefono
-        self.__direccion = direccion
+        self.rut = rut
+        self.nombre = nombre
+        self.correo = correo
+        self.telefono = telefono
+        self.direccion = direccion
 
 #Sub clase Cliente Regular
 class ClienteRegular(Cliente):
@@ -52,8 +53,13 @@ def agregar_clientes(self, cliente):
 
         messagebox.showinfo("Correcto", "Automovil agregado")
 
+        log_cliente_creado()
+
+        limpiar()
+
     except ValueError as error:
         messagebox.showerror("Error", str(error))
+
 
 def mostrar_clientes(self):
     datos = []
@@ -63,9 +69,19 @@ def mostrar_clientes(self):
 
 registro = RegistroClientes() 
 
+def eliminar_cliente(self):
+    pass
 
 
+def limpiar():
+    entrada_rut.delete(0, tk.END)
+    entrada_nombre.delete(0, tk.END)
+    entrada_correo.delete(0, tk.END)
+    entrada_telefono.delete(0, tk.END)
+    entrada_direccion.delete(0, tk.END)
 
+
+#TKINTER
 #Crear ventana
 ventana = tk.Tk() #alias tk con clase Tk, y la esta guardando en ventana.
 
@@ -115,23 +131,28 @@ entrada_direccion = tk.Entry() #Va vacio porque es una entrada de texto
 entrada_direccion.place(x=180, y=160)
 
 
-#Seteo Botoncito
-boton = tk.Button(text="Agregar Cliente", command=agregar_clientes) #Botoncito, necesita coordenadas para ubicarse en el espacio. Lleva tambien la funcion saludar definida más arriba, que aparecerá en la terminal. 
-boton.place(x=50, y=200, width=100, height=30) #aca van las coordenadas.Luego le puedo ajustar el tamaño. 
+#BOTONES
+#Boton Agregar Clientes
+boton_agregar_clientes = tk.Button(text="Agregar Cliente",command=agregar_clientes) #Botoncito, necesita coordenadas para ubicarse en el espacio. Lleva tambien la funcion saludar definida más arriba, que aparecerá en la terminal.
+boton_agregar_clientes.place(x=50, y=200)
+
 
 #Boton mostrar Clientes. 
 boton_mostrar_clientes = tk.Button(text="Mostrar clientes",command=mostrar_clientes) #Botoncito, necesita coordenadas para ubicarse en el espacio. Lleva tambien la funcion saludar definida más arriba, que aparecerá en la terminal.
-boton_mostrar_clientes.place(x=280, y=210)
+boton_mostrar_clientes.place(x=150, y=200)
+
+
+#Boton mostrar Clientes. 
+boton_mostrar_clientes = tk.Button(text="Eliminar Cliente",command=eliminar_cliente) #Botoncito, necesita coordenadas para ubicarse en el espacio. Lleva tambien la funcion saludar definida más arriba, que aparecerá en la terminal.
+boton_mostrar_clientes.place(x=250, y=200)
+
 
 
 #Cajita para mostrar los inputs ya agregados
-lista = tk.Listbox(width=200, height=200)
+lista = tk.Listbox(width=100, height=20)
 lista.place(x=40,y=280)
 
 
-#Mostrar command en la ventana
-saludo = tk.Label(text="") #Texto va vacio porque lo esta recibiendo desde la funcion "saludar"
-saludo.place(x=10,y=120)
 
 #Cierre con mainloop
 ventana.mainloop()#Para que la ventana se mantenga abierta:
