@@ -37,13 +37,13 @@ class RegistroClientes:
         self.cliente = []
 
 
-        
+
 
 
 
 registro = RegistroClientes() 
 
-def agregar_clientes(self, cliente):
+def agregar_clientes(self):
     self.cliente.append(cliente)
 
     try:
@@ -57,7 +57,7 @@ def agregar_clientes(self, cliente):
 
         registro.agregar_cliente(cliente)
 
-        messagebox.showinfo("Correcto", "Automovil agregado")
+        messagebox.showinfo("Cliente agregado correctamente")
 
         log_cliente_creado()
 
