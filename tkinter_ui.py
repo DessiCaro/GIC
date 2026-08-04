@@ -37,6 +37,12 @@ class RegistroClientes:
         self.cliente = []
 
 
+        
+
+
+
+registro = RegistroClientes() 
+
 def agregar_clientes(self, cliente):
     self.cliente.append(cliente)
 
@@ -60,17 +66,23 @@ def agregar_clientes(self, cliente):
     except ValueError as error:
         messagebox.showerror("Error", str(error))
 
-
 def mostrar_clientes(self):
     datos = []
     for cliente in self.cliente:
         datos.append(cliente.nombre)
     return datos 
 
-registro = RegistroClientes() 
+
+def modificar_cliente(self, cliente):
+    log_cliente_modificado()
+    pass 
+
 
 def eliminar_cliente(self):
+    log_cliente_eliminado()
     pass
+
+
 
 
 def limpiar():
